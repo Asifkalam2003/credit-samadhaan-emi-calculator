@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculate your monthly EMI, total interest, and loan repayment amount.">
+    <title>EMI Calculator | Credit Samadhaan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">Credit <span>Samadhaan</span></div>
+        <p>Plan your loan. Manage your finances.</p>
+    </header>
+
+    <main class="container">
+        <section class="calculator">
+            <div class="intro">
+                <h1>EMI Calculator</h1>
+                <p>Calculate your monthly loan payments easily.</p>
+            </div>
+
+            <div class="calculator-grid">
+
+                <div class="input-section">
+
+                    <div class="form-group">
+                        <label for="loanAmount">Loan Amount (₹)</label>
+                        <input type="number" id="loanAmount" value="500000" min="1">
+                        <input type="range" id="amountRange"
+                               min="10000" max="10000000" step="10000" value="500000">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="interestRate">Annual Interest Rate (%)</label>
+                        <input type="number" id="interestRate" value="9" min="0" max="50" step="0.1">
+                        <input type="range" id="rateRange"
+                               min="0" max="30" step="0.1" value="9">
+                    </div>
+
+                    <div class="form-group">
+                        <div class="tenure-heading">
+                            <label for="loanTenure">Loan Tenure</label>
+                            <div class="toggle">
+                                <button type="button" id="monthsBtn" class="active">Months</button>
+                                <button type="button" id="yearsBtn">Years</button>
+                            </div>
+                        </div>
+
+                        <input type="number" id="loanTenure" value="60" min="1" max="600">
+                        <input type="range" id="tenureRange"
+                               min="1" max="600" value="60">
+                    </div>
+
+                    <div class="actions">
+                        <button type="button" id="resetBtn" class="reset-btn">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="result-section">
+                    <h2>Your Loan Summary</h2>
+
+                    <div class="emi-card">
+                        <p>Monthly EMI</p>
+                        <h3 id="monthlyEmi">₹10,379</h3>
+                    </div>
+
+                    <div class="result-row">
+                        <span>Principal Amount</span>
+                        <strong id="principalAmount">₹5,00,000</strong>
+                    </div>
+
+                    <div class="result-row">
+                        <span>Total Interest</span>
+                        <strong id="totalInterest">₹1,22,740</strong>
+                    </div>
+
+                    <div class="result-row">
+                        <span>Total Payment</span>
+                        <strong id="totalPayment">₹6,22,740</strong>
+                    </div>
+
+                    <h3 class="breakdown-title">Payment Breakdown</h3>
+                    <div class="breakdown-bar">
+                        <div id="principalBar" class="principal-bar"></div>
+                        <div id="interestBar" class="interest-bar"></div>
+                    </div>
+
+                    <div class="legend">
+                        <span><i class="principal-dot"></i> Principal</span>
+                        <span><i class="interest-dot"></i> Interest</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <p class="disclaimer">
+            Disclaimer: This calculator provides an estimate for educational
+            purposes only. Actual EMI may vary depending on lender terms,
+            fees, and other charges.
+        </p>
+    </main>
+
+    <footer>
+        <p>© 2026 Credit Samadhaan. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
